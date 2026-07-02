@@ -1,0 +1,699 @@
+/* =========================
+   GOOGLE FONT
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;800&family=JetBrains+Mono:wght@400&display=swap');
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    background:#09070f;
+    color:#fff;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+body{
+    background:
+        radial-gradient(circle at top,#ff5ea81f 0%,transparent 45%),
+        radial-gradient(circle at bottom,#ff8fc31a 0%,transparent 45%),
+        #09070f;
+}
+
+/* =========================
+   SCENE
+========================= */
+
+section{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    opacity:1;
+    transition:opacity .8s ease;
+}
+
+/* Semua scene selain terminal disembunyikan dulu */
+
+#celebrateScene,
+#memoryScene,
+#birthdayScene{
+    display:none;
+}
+
+/* =========================
+   TERMINAL
+========================= */
+
+.terminal{
+
+    position:relative;
+
+    width:90%;
+    max-width:900px;
+    height:78vh;
+
+    background:#101010;
+
+    border-radius:18px;
+
+    border:2px solid #ff5ea850;
+
+    box-shadow:
+        0 0 25px rgba(255,94,168,.35),
+        0 0 80px rgba(255,94,168,.08);
+
+    overflow:hidden;
+
+    display:flex;
+    flex-direction:column;
+}
+
+/* Header */
+
+.terminal-header{
+
+    height:48px;
+
+    background:#1d1d1d;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:0 18px;
+}
+
+.red,
+.yellow,
+.green{
+
+    width:13px;
+    height:13px;
+
+    border-radius:50%;
+}
+
+.red{
+    background:#ff5f57;
+}
+
+.yellow{
+    background:#febc2e;
+}
+
+.green{
+    background:#28c840;
+}
+
+/* Isi terminal */
+
+#terminalText{
+
+    padding:25px;
+
+    flex:1;
+
+    overflow-y:auto;
+
+    white-space:pre-wrap;
+
+    font-family:"JetBrains Mono", monospace;
+
+    font-size:17px;
+
+    line-height:1.9;
+}
+.keyword{
+    color:#C586C0;
+}
+
+.variable{
+    color:#9CDCFE;
+}
+
+.string{
+    color:#CE9178;
+}
+
+.function{
+    color:#DCDCAA;
+}
+
+.number{
+    color:#B5CEA8;
+}
+
+.comment{
+    color:#6A9955;
+}
+
+.success{
+    color:#4EC9B0;
+}
+
+.error{
+    color:#F44747;
+}
+/* Scroll */
+
+#terminalText::-webkit-scrollbar{
+
+    width:6px;
+}
+
+#terminalText::-webkit-scrollbar-thumb{
+
+    background:#ff5ea8;
+
+    border-radius:30px;
+}
+
+/* =========================
+   DECRYPT
+========================= */
+
+#decryptBox{
+
+    display:none;
+
+    padding:20px;
+    
+    border-top:1px solid rgba(255,255,255,.08);
+
+    text-align:center;
+
+    font-family:"JetBrains Mono",monospace;
+}
+
+#decryptBox p{
+
+    margin:10px 0;
+}
+
+#decryptBtn{
+
+    margin-top:30px;
+
+    padding:16px 40px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#ff5ea8;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.35s;
+}
+
+#decryptBtn:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:
+        0 0 20px #ff5ea8,
+        0 0 60px #ff5ea880;
+}
+
+/* =========================
+   CELEBRATE SCENE
+========================= */
+
+#celebrateScene{
+
+    text-align:center;
+
+    animation:fadeScene .8s;
+}
+
+#celebrateScene h1{
+
+    font-size:68px;
+
+    font-weight:800;
+
+    color:#ffffff;
+
+    text-shadow:
+
+        0 0 20px #ff5ea8,
+
+        0 0 60px #ff5ea8;
+
+    animation:zoomIn 1s ease;
+}
+
+/* =========================
+   MEMORY SCENE
+========================= */
+
+#memoryScene{
+
+    background:#09070f;
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+#memoryImage{
+
+    width:85%;
+
+    max-width:850px;
+
+    max-height:80vh;
+
+    object-fit:cover;
+
+    border-radius:25px;
+
+    border:4px solid rgba(255,255,255,.15);
+
+    box-shadow:
+
+        0 0 35px rgba(255,94,168,.45),
+
+        0 0 90px rgba(255,94,168,.15);
+
+    opacity:0;
+
+    transform:scale(.96);
+
+    transition:all .7s ease;
+}
+
+#memoryImage.show{
+
+    opacity:1;
+
+}
+
+/* =========================
+   BIRTHDAY SCENE
+========================= */
+
+#birthdayScene{
+
+    overflow:hidden;
+
+    text-align:center;
+}
+
+.birthdayContent{
+
+    z-index:5;
+}
+
+.birthdayContent h1{
+
+    font-size:82px;
+
+    font-weight:800;
+
+    line-height:1.1;
+
+    color:white;
+
+    text-shadow:
+
+        0 0 25px #ff5ea8,
+
+        0 0 70px #ff5ea8;
+
+    animation:zoomIn 1s ease;
+}
+
+.birthdayContent p{
+
+    margin-top:25px;
+
+    font-size:26px;
+
+    font-weight:300;
+
+    letter-spacing:2px;
+
+    color:#ffd6ec;
+
+    animation:fadeUp 1.5s;
+}
+
+/* =========================
+   BALLOONS
+========================= */
+
+#balloons{
+    z-index:2;
+
+    position:absolute;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+}
+
+.balloon{
+
+    position:absolute;
+
+    bottom:-140px;
+
+    width:70px;
+
+    pointer-events:none;
+
+    animation:floatUp linear forwards;
+
+}
+/* =========================
+   CONFETTI
+========================= */
+
+#confettiCanvas{
+    z-index:3;
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes zoomIn{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.8);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+    }
+}
+
+@keyframes fadeScene{
+
+    from{
+
+        opacity:0;
+    }
+
+    to{
+
+        opacity:1;
+    }
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+    }
+}
+
+@keyframes floatUp{
+
+    from{
+
+        transform:translateY(0);
+    }
+
+    to{
+
+        transform:translateY(-130vh);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    .terminal{
+
+        width:95%;
+
+        height:80vh;
+    }
+
+    #terminalText{
+
+        font-size:15px;
+    }
+
+    #celebrateScene h1{
+
+        font-size:42px;
+
+        padding:20px;
+    }
+
+    .birthdayContent h1{
+        z-index:5;
+
+        font-size:48px;
+    }
+
+    .birthdayContent p{
+
+        font-size:20px;
+    }
+
+    #memoryImage{
+
+        width:92%;
+    }
+
+    #decryptBtn{
+
+        width:90%;
+    }
+
+}
+/* =========================
+   BACKGROUND GLOW
+========================= */
+
+#backgroundGlow{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+        radial-gradient(circle at 20% 20%, rgba(255,94,168,.12), transparent 40%),
+
+        radial-gradient(circle at 80% 80%, rgba(255,170,210,.10), transparent 45%),
+
+        radial-gradient(circle at 50% 50%, rgba(255,94,168,.05), transparent 55%);
+
+    animation:backgroundMove 12s ease-in-out infinite alternate;
+
+    z-index:-1;
+}
+
+/* =========================
+   MEMORY CONTAINER
+========================= */
+
+.memoryContainer{
+
+    width:100%;
+
+    height:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+/* =========================
+   SPARKLES
+========================= */
+
+#sparkles{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+}
+
+/* =========================
+   BUTTON EFFECT
+========================= */
+
+#decryptBtn{
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+#decryptBtn::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:100%;
+
+    height:100%;
+
+    background:linear-gradient(
+
+        120deg,
+
+        transparent,
+
+        rgba(255,255,255,.45),
+
+        transparent
+
+    );
+
+    transition:.8s;
+}
+
+#decryptBtn:hover::before{
+
+    left:120%;
+}
+
+/* =========================
+   TERMINAL GLOW
+========================= */
+
+.terminal{
+
+    backdrop-filter:blur(8px);
+}
+
+.fadeOut{
+    opacity:0;
+}
+
+.fadeIn{
+    opacity:1;
+}
+
+/* =========================
+   BACKGROUND ANIMATION
+========================= */
+
+@keyframes backgroundMove{
+
+    from{
+
+        transform:scale(1);
+
+        filter:blur(0px);
+    }
+
+    to{
+
+        transform:scale(1.15);
+
+        filter:blur(10px);
+    }
+}
+#memoryLoading{
+
+    position:absolute;
+
+    color:white;
+
+    font-size:30px;
+
+    font-family:"JetBrains Mono", monospace;
+
+    letter-spacing:2px;
+
+    opacity:0;
+
+    transition:.5s;
+
+    text-shadow:
+        0 0 15px #ff5ea8;
+
+}
+.fastReplay{
+
+    animation:flashReplay .18s linear;
+
+}
+
+@keyframes flashReplay{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}

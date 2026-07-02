@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#ff5ea8">
+
+    <title>Encrypted Package</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ================= BACKGROUND GLOW ================= -->
+
+    <div id="backgroundGlow"></div>
+
+    <!-- ================= TERMINAL ================= -->
+
+    <section id="terminalScene">
+
+        <div class="terminal">
+
+            <div class="terminal-header">
+
+                <span class="red"></span>
+
+                <span class="yellow"></span>
+
+                <span class="green"></span>
+
+            </div>
+
+            <!-- Text yang diketik JavaScript -->
+            <div id="terminalText"></div>
+
+            <!-- Tombol decrypt -->
+            <div id="decryptBox">
+
+                <p>[system] Initializing heart. PROTOCOL_v2.0...</p>
+
+                <br>
+
+                <p>[status] READY</p>
+
+                <br>
+
+                <p>> One encrypted package found for you.</p>
+
+                <br>
+
+                <button id="decryptBtn">
+
+                    🔐 DECRYPT MESSAGE
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= CELEBRATE ================= -->
+
+    <section id="celebrateScene">
+
+        <h1>
+
+            Time to celebrate you 🎉
+
+        </h1>
+
+    </section>
+
+    <!-- ================= FLASHBACK ================= -->
+
+    <section id="memoryScene">
+
+    <div class="memoryContainer">
+        <img id="memoryImage" src="" alt="Memory">
+    </div>
+
+    <div id="memoryLoading">
+        Rebuilding memories...
+    </div>
+
+</section>
+
+    <!-- ================= HAPPY BIRTHDAY ================= -->
+
+    <section id="birthdayScene">
+
+        <!-- Balon -->
+        <div id="balloons"></div>
+
+        <!-- Sparkle -->
+        <div id="sparkles"></div>
+
+        <!-- Confetti -->
+        <canvas id="confettiCanvas"></canvas>
+
+        <div class="birthdayContent">
+
+            <h1>
+
+                Happy freakin'
+                <br>
+                birthday!
+
+            </h1>
+
+            <p>
+
+                kak less acu 🤍
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Musik -->
+   <audio id="memoryMusic" preload="auto">
+    <source src="assets/music1.mp3">
+</audio>
+
+<audio id="birthdayMusic" preload="auto" loop>
+    <source src="assets/music2.mp3">
+</audio>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
